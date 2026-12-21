@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "SAY IT! • 제타 대사 챌린지",
+  "version": "0.4.2",
+  "description": "내가 먼저 말하지 않고 다섯 턴 안에 캐릭터에게 목표 대사 듣기. 비공식 팬 프로젝트입니다.",
+  "permissions": ["storage"],
+  "icons": { "16": "16.png", "48": "48.png", "128": "128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://zeta-ai.io/*"],
+      "run_at": "document_start",
+      "js": ["room.js"]
+    },
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "all_frames": true,
+      "js": ["game.js", "panel.js", "chat.js"]
+    }
+  ],
+  "web_accessible_resources": [{ "resources": ["panel.css"], "matches": ["https://frame.pingpong.ai/*"] }]
+}

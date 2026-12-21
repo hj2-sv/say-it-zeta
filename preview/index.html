@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAY IT! · 대사 챌린지 체험판</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #0e1015;
+        color: #fafafa;
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'Apple SD Gothic Neo',
+          sans-serif;
+        margin: 0;
+        letter-spacing: -0.03em;
+      }
+      main {
+        height: 100dvh;
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 0 344px 0 28px;
+      }
+      header {
+        padding: 21px 0 17px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #2a2d35;
+      }
+      .avatar {
+        height: 42px;
+        width: 42px;
+        display: grid;
+        place-items: center;
+        background: #b9afff;
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: 17px;
+        margin: 0;
+      }
+      small {
+        display: block;
+        color: #a0a5b4;
+        font-size: 12px;
+      }
+      aside {
+        padding: 16px 0;
+        text-align: center;
+        font-size: 13px;
+        color: #989daa;
+      }
+      .caption1 {
+        font-size: 13px;
+        color: #b9afff;
+      }
+      [role='log'] {
+        flex: 1;
+        overflow: auto;
+        min-height: 100px;
+      }
+      .message-context-menu-trigger {
+        background: #24262f;
+        padding: 12px 17px;
+        margin: 9px 0;
+        border-radius: 4px 19px 19px 19px;
+        width: fit-content;
+        max-width: 88%;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .bg-bubble-user {
+        background: #424167;
+        border-radius: 19px 4px 19px 19px;
+        margin-left: auto;
+      }
+      footer {
+        padding: 14px 0 20px;
+      }
+      button,
+      textarea {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      #suggestions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      #suggestions button {
+        padding: 7px 12px;
+        background: #1a1e25;
+        border: 1px solid #363a44;
+        border-radius: 24px;
+        font-size: 14px;
+      }
+      #suggestions button:hover {
+        border-color: #62f3c5;
+      }
+      form {
+        display: flex;
+        align-items: center;
+        background: #20222a;
+        border: 1px solid #383b46;
+        padding: 9px;
+        border-radius: 24px;
+        gap: 8px;
+      }
+      textarea {
+        display: block;
+        resize: none;
+        background: none;
+        border: none;
+        flex: 1;
+        min-width: 0;
+        cursor: text;
+        outline: none;
+        padding: 6px;
+      }
+      form:focus-within {
+        border-color: #62f3c5;
+      }
+      form button {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #62f3c5;
+        color: #0e1217;
+        font-size: 22px;
+        line-height: 1;
+      }
+      form button:disabled {
+        opacity: 0.5;
+      }
+      footer small {
+        text-align: center;
+        padding-top: 10px;
+      }
+      @media (max-width: 740px) {
+        main {
+          padding: 0 14px;
+        }
+        aside {
+          text-align: left;
+          padding-top: 25px;
+        }
+        header {
+          padding: 11px 0;
+        }
+        #suggestions button {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 740px) {
+        body:has(say-it-panel[data-expanded]) main :is(aside, [role='log']) {
+          visibility: hidden;
+        }
+        say-it-panel[data-expanded] {
+          right: 50%;
+          transform: translateX(50%);
+        }
+        aside {
+          padding-top: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="avatar">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="#302951">
+            <path d="M4 13 6 3l7 5h6l7-5 2 10q4 14-12 14T4 13" />
+            <g fill="#fff">
+              <circle cx="11" cy="15" r="1.7" />
+              <circle cx="21" cy="15" r="1.7" />
+            </g>
+            <path d="M13 19q3 4 6 0" stroke="#fff" stroke-width="1.4" fill="none" />
+          </svg>
+        </div>
+        <div>
+          <h1>나루</h1>
+          <small>대사 챌린지 체험판</small>
+        </div>
+      </header>
+      <aside>오른쪽에서 도전을 시작하고 나루에게 말을 걸어 보세요.</aside>
+      <div role="log" aria-label="Chat messages">
+        <div class="flex-row items-start">
+          <span class="caption1">나루</span>
+          <div class="message-context-menu-trigger self-start bg-gray-sub1">
+            <div class="chat">나 왔어! 오늘은 뭐 하고 놀까?</div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div id="suggestions">
+          <button>가위바위보 한 판?</button><button>한 박자 늦게 내기</button
+          ><button>새끼손가락 내밀기</button>
+        </div>
+        <form>
+          <textarea rows="1" aria-label="내용 입력하기" placeholder="메시지를 입력하세요"></textarea
+          ><button aria-label="Send">↑</button>
+        </form>
+        <small>오프라인 예시 대화 · 미리 작성된 답변으로 동작해요.</small>
+      </footer>
+    </main>
+    <script src="demo.js"></script>
+    <script src="../extension/game.js"></script>
+    <script src="../extension/panel.js"></script>
+    <script src="../extension/chat.js"></script>
+  </body>
+</html>

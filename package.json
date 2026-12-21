@@ -1,0 +1,21 @@
+{
+  "name": "say-it-zeta",
+  "version": "0.4.2",
+  "private": true,
+  "description": "제타 캐릭터와 다섯 턴 안에 목표 대사를 이끌어 내는 Chrome 확장",
+  "scripts": {
+    "test": "node --test tests/game.test.cjs tests/prompt.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "format:check": "prettier --check extension preview tests package.json"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "prettier": "3.6.2"
+  },
+  "prettier": {
+    "printWidth": 110,
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "es5"
+  }
+}
